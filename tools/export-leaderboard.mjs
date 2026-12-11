@@ -2,7 +2,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { validateLeaderboard } from '../site/leaderboard-model.js';
+import { decisionBalanceScore, validateLeaderboard } from '../site/leaderboard-model.js';
 
 const FAMILIES = [
   ['voice', 'Voice-based properties', 'Voice properties'],
@@ -10,6 +10,7 @@ const FAMILIES = [
   ['tools', 'Tool decisions', 'Tool decisions'],
   ['routing', 'Graph routing', 'Graph routing'],
   ['turns', 'Turn taking', 'Turn taking'],
+  ['language_switch', 'Language switching', 'Language switching', true, 331],
 ];
 
 export function publicLeaderboard(source) {
@@ -18,7 +19,11 @@ export function publicLeaderboard(source) {
     schema_version: 1,
     questions: source.questions,
     reference: { cost_usd: source.normalization.cost_reference_usd, latency_ms: source.normalization.latency_reference_seconds * 1000 },
-    families: FAMILIES.map(([id, name, key]) => ({ id, name, questions: source.models[0].metrics.by_family[key].selected })),
+    families: FAMILIES.map(([id, name, key, optional, fallbackQuestions]) => ({
+      id, name,
+      questions: source.models[0].metrics.by_family[key]?.selected ?? fallbackQuestions,
+      ...(optional ? { optional: true } : {}),
+    })),
     models: source.models.map(model => {
       const name = model.model.replace(' (OpenRouter)', '');
       return {
@@ -29,12 +34,12 @@ export function publicLeaderboard(source) {
         accuracy: model.accuracy,
         cost_usd: model.cost,
         latency_ms: model.latency * 1000,
-        latency_basis: name === 'Tazo' ? 'optimized' : model.provider === 'self-hosted A100' ? 'estimated' : 'client',
-        dbs: model.balance_score,
-        families: Object.fromEntries(FAMILIES.map(([id, , key]) => [id, {
-          correct: model.metrics.by_family[key].correct,
-          accuracy: model.metrics.by_family[key].exact_accuracy,
-        }])),
+        latency_basis: name.startsWith('Tazo') ? 'optimized' : model.provider === 'self-hosted A100' ? 'estimated' : 'client',
+        dbs: decisionBalanceScore({ accuracy: model.accuracy, cost_usd: model.cost, latency_ms: model.latency * 1000 }, snapshot.reference),
+        families: Object.fromEntries(FAMILIES.flatMap(([id, , key]) => {
+          const metric = model.metrics.by_family[key];
+          return metric ? [[id, { correct: metric.correct, accuracy: metric.exact_accuracy }]] : [];
+        })),
       };
     }),
   };

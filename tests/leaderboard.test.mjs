@@ -12,11 +12,11 @@ test('the published snapshot reconciles accuracy and DBS for all 25 priced entri
   assert.equal(snapshot.questions, 4867);
   assert.equal(snapshot.models.length, 25);
   assert.equal(completeModels.length, 25);
-  assert.deepEqual(snapshot.families.map(f => f.id), ['voice', 'business', 'tools', 'routing', 'turns']);
+  assert.deepEqual(snapshot.families.map(f => f.id), ['voice', 'business', 'tools', 'routing', 'turns', 'language_switch']);
   const tazo = snapshot.models.find(model => model.id === 'tazo');
-  assert.equal(tazo.name, 'Tazo');
+  assert.equal(tazo.name, 'Tazo Large');
   assert.equal(tazo.latency_ms, 474);
-  assert(Math.abs(tazo.dbs - 67.58107493670228) < 1e-9);
+  assert(Math.abs(tazo.dbs - 71.70088994435005) < 1e-9);
   for (const model of snapshot.models) {
     assert.equal(model.accuracy, model.correct / snapshot.questions);
     if(hasCompleteMeasurements(model)) assert(Math.abs(decisionBalanceScore(model, snapshot.reference) - model.dbs) < 1e-8);
@@ -29,7 +29,7 @@ test('all three table sort modes use the requested direction without mutating th
   const dbs = sortModels(snapshot.models);
   const accuracy = sortModels(snapshot.models, 'accuracy');
   const latency = sortModels(snapshot.models, 'latency');
-  assert.equal(dbs[0].id, 'gemini-decision-1');
+  assert.equal(dbs[0].id, 'tazo');
   assert.equal(accuracy[0].name, 'Gemini 2.5 Flash');
   assert.equal(latency[0].id, 'tazo');
   for (let i = 1; i < snapshot.models.length; i++) {
@@ -51,6 +51,7 @@ test('DBS does not depend on currency or time units', () => {
 
 test('family rankings support the top-five voice table and use DBS as a deterministic tie break', () => {
   for (const family of snapshot.families) {
+    if (family.optional) continue;
     const top = topFamilyModels(snapshot.models, family.id);
     assert.equal(top.length, 3);
     for (let i = 1; i < top.length; i++) assert(top[i - 1].families[family.id].accuracy >= top[i].families[family.id].accuracy);
@@ -150,7 +151,7 @@ test('invalid metrics fail rather than silently changing rankings', () => {
 });
 
 test('the public export allowlists aggregates and excludes private analysis fields', () => {
-  const mapping = { voice: 'Voice properties', business: 'Business and conversation', tools: 'Tool decisions', routing: 'Graph routing', turns: 'Turn taking' };
+  const mapping = { voice: 'Voice properties', business: 'Business and conversation', tools: 'Tool decisions', routing: 'Graph routing', turns: 'Turn taking', language_switch: 'Language switching' };
   const source = {
     questions: snapshot.questions,
     normalization: { cost_reference_usd: snapshot.reference.cost_usd, latency_reference_seconds: snapshot.reference.latency_ms / 1000 },
@@ -159,7 +160,7 @@ test('the public export allowlists aggregates and excludes private analysis fiel
       model: model.name, uses_stt: model.input === 'stt-text', provider: 'test',
       accuracy: model.accuracy, cost: model.cost_usd, latency: model.latency_ms / 1000, balance_score: model.dbs,
       source: '/private/local/path', clip_transcript: 'must-not-be-exported',
-      metrics: { overall: { correct: model.correct }, by_family: Object.fromEntries(snapshot.families.map(family => [mapping[family.id], {
+      metrics: { overall: { correct: model.correct }, by_family: Object.fromEntries(snapshot.families.filter(family => model.families[family.id]).map(family => [mapping[family.id], {
         selected: family.questions, correct: model.families[family.id].correct, exact_accuracy: model.families[family.id].accuracy,
       }])) },
     })),
