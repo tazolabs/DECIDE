@@ -1,4 +1,4 @@
-import { familyModelRank, frontierPoints, sortModels, topFamilyModels, validateLeaderboard } from './leaderboard-model.js';
+import { frontierPoints, sortModels, validateLeaderboard } from './leaderboard-model.js';
 
 const percent = value => `${(100 * value).toFixed(2)}%`;
 const money = value => `$${value.toFixed(2)}`;
@@ -42,35 +42,6 @@ function showTable(data, sort = 'dbs') {
     else th.removeAttribute('aria-sort');
   });
   document.querySelector('#sort-status').textContent = `Sorted by ${sort === 'dbs' ? 'DBS, highest first' : sort === 'latency' ? 'latency, lowest first' : 'accuracy, highest first'}.`;
-}
-
-const voiceCompanies = {
-  tazo: 'Tazo Labs',
-  'perceptron-mk1-5': 'Perceptron',
-  'gpt-realtime-2-1': 'OpenAI',
-  'qwen2-5-omni-3b': 'Alibaba · Qwen',
-  'gemini-2-5-flash': 'Google',
-  spev: 'Sprag',
-};
-
-function showVoiceLeaders(data) {
-  const body = document.querySelector('#voice-results');
-  body.replaceChildren();
-  topFamilyModels(data.models, 'voice', 5).forEach((model, index) => {
-    const row = node('tr', model.id === 'tazo' ? 'model-tazo' : '');
-    row.append(node('td', 'rank-column', String(index + 1).padStart(2, '0')));
-    const heading = node('th', 'model-name');
-    heading.scope = 'row';
-    const company = model.company || voiceCompanies[model.id];
-    heading.append(node('span', '', model.name));
-    if (company) heading.append(node('small', '', company));
-    row.append(heading, node('td', 'metric-column voice-accuracy', percent(model.families.voice.accuracy)));
-    body.append(row);
-  });
-  const rank = familyModelRank(data.models, 'voice', 'tazo');
-  document.querySelector('#voice-tazo-rank').textContent = `#${rank}`;
-  document.querySelector('#voice-rank-label').textContent = `Tazo · among ${data.models.length} models`;
-  document.querySelector('#voice-brand').hidden = false;
 }
 
 // Keep every label legible without moving its data point. Leader lines connect displaced names.
@@ -232,11 +203,10 @@ async function init() {
       button.disabled = false;
       button.addEventListener('click', () => showTable(data, button.dataset.sort));
     });
-    showVoiceLeaders(data);
     document.querySelectorAll('[data-leaderboard-content]').forEach(section => section.hidden = false);
     await document.fonts.ready;
     showFrontier(data);
-    document.querySelector('#score-references').textContent = `A = accuracy (0–1), C = run cost, L = latency. Fixed reference medians: Cₘ = $${data.reference.cost_usd.toFixed(4)}; Lₘ = ${(data.reference.latency_ms / 1000).toFixed(3)} s.`;
+    document.querySelector('#score-references').textContent = `Weights: accuracy 40%, latency 40%, cost 20%. Lₘ = ${(data.reference.latency_ms / 1000).toFixed(3)} s and Cₘ = $${data.reference.cost_usd.toFixed(4)}.`;
     document.querySelector('#leaderboard-loading').hidden = true;
   } catch {
     document.querySelector('#leaderboard-loading').textContent = 'The leaderboard could not be loaded. Please refresh to try again.';

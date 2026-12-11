@@ -30,39 +30,49 @@
       "id": "turns",
       "name": "Turn taking",
       "questions": 376
+    },
+    {
+      "id": "language_switch",
+      "name": "Language switching",
+      "questions": 331,
+      "optional": true
     }
   ],
   "models": [
     {
       "id": "tazo",
-      "name": "Tazo",
+      "name": "Tazo Large",
       "input": "audio",
-      "correct": 3449,
-      "accuracy": 0.7086500924594206,
+      "correct": 3618,
+      "accuracy": 0.7433737415245532,
       "cost_usd": 3.1199372222222426,
       "latency_ms": 474,
       "latency_basis": "optimized",
-      "dbs": 67.58107493670228,
+      "dbs": 71.70088994435005,
       "families": {
         "voice": {
-          "correct": 1558,
-          "accuracy": 0.8260869565217391
+          "correct": 1531,
+          "accuracy": 0.8117709437963945
         },
         "business": {
-          "correct": 944,
-          "accuracy": 0.6728439059158945
+          "correct": 1038,
+          "accuracy": 0.7398431931575196
         },
         "tools": {
-          "correct": 71,
-          "accuracy": 0.5546875
+          "correct": 67,
+          "accuracy": 0.5234375
         },
         "routing": {
-          "correct": 414,
-          "accuracy": 0.5572005383580081
+          "correct": 463,
+          "accuracy": 0.6231493943472409
         },
         "turns": {
-          "correct": 243,
-          "accuracy": 0.6462765957446809
+          "correct": 291,
+          "accuracy": 0.773936170212766
+        },
+        "language_switch": {
+          "correct": 228,
+          "accuracy": 0.6888217522658611
         }
       }
     },
@@ -75,7 +85,7 @@
       "cost_usd": 1.6765665797163851,
       "latency_ms": 685.2604742011805,
       "latency_basis": "client",
-      "dbs": 61.48744290706075,
+      "dbs": 59.95908784031174,
       "families": {
         "voice": {
           "correct": 237,
@@ -108,7 +118,7 @@
       "cost_usd": 1.6106851799999966,
       "latency_ms": 2956.2246198753855,
       "latency_basis": "client",
-      "dbs": 52.25758220838451,
+      "dbs": 49.20976025069181,
       "families": {
         "voice": {
           "correct": 1034,
@@ -141,7 +151,7 @@
       "cost_usd": 11.281611290000008,
       "latency_ms": 5351.809032068151,
       "latency_basis": "client",
-      "dbs": 36.59868902932742,
+      "dbs": 39.339422913315076,
       "families": {
         "voice": {
           "correct": 1532,
@@ -174,7 +184,7 @@
       "cost_usd": 59.97329462500005,
       "latency_ms": 12309.243736190023,
       "latency_basis": "client",
-      "dbs": 18.042791742414373,
+      "dbs": 22.448970919644978,
       "families": {
         "voice": {
           "correct": 1488,
@@ -207,7 +217,7 @@
       "cost_usd": 4.605744543999996,
       "latency_ms": 20107.550986484483,
       "latency_basis": "client",
-      "dbs": 30.501722307527775,
+      "dbs": 28.142977675492407,
       "families": {
         "voice": {
           "correct": 1513,
@@ -240,7 +250,7 @@
       "cost_usd": 4.763118348409985,
       "latency_ms": 7248.950061096223,
       "latency_basis": "client",
-      "dbs": 40.3163109568435,
+      "dbs": 39.47817427397541,
       "families": {
         "voice": {
           "correct": 1453,
@@ -273,7 +283,7 @@
       "cost_usd": 6.820605252000012,
       "latency_ms": 1639.8596554834808,
       "latency_basis": "client",
-      "dbs": 45.52638782072382,
+      "dbs": 47.67346752849169,
       "families": {
         "voice": {
           "correct": 877,
@@ -306,7 +316,7 @@
       "cost_usd": 68.85049999999994,
       "latency_ms": 10742.291664867977,
       "latency_basis": "client",
-      "dbs": 15.610920129357128,
+      "dbs": 19.366701467841352,
       "families": {
         "voice": {
           "correct": 848,
@@ -339,7 +349,7 @@
       "cost_usd": 1.7540650500000015,
       "latency_ms": 2939.4980827336876,
       "latency_basis": "client",
-      "dbs": 55.216722996159326,
+      "dbs": 52.84486838255657,
       "families": {
         "voice": {
           "correct": 1556,
@@ -372,7 +382,7 @@
       "cost_usd": 2.5109295197163837,
       "latency_ms": 1870.0570311633223,
       "latency_basis": "client",
-      "dbs": 48.5560847358399,
+      "dbs": 46.45049131546889,
       "families": {
         "voice": {
           "correct": 0,
@@ -405,7 +415,7 @@
       "cost_usd": 1.7575154477163855,
       "latency_ms": 867.7341364459559,
       "latency_basis": "client",
-      "dbs": 56.55196054468694,
+      "dbs": 54.38869081643841,
       "families": {
         "voice": {
           "correct": 0,
@@ -438,7 +448,7 @@
       "cost_usd": 64.85923440000003,
       "latency_ms": 6607.406466224383,
       "latency_basis": "client",
-      "dbs": 20.876629922229036,
+      "dbs": 27.14128219026617,
       "families": {
         "voice": {
           "correct": 1547,
@@ -471,7 +481,7 @@
       "cost_usd": 12.644874599999943,
       "latency_ms": 5699.846523033712,
       "latency_basis": "client",
-      "dbs": 33.52155186743831,
+      "dbs": 36.0201046518495,
       "families": {
         "voice": {
           "correct": 1410,
@@ -504,7 +514,7 @@
       "cost_usd": 1.300073703716385,
       "latency_ms": 1021.1912059003474,
       "latency_basis": "client",
-      "dbs": 58.82828280721062,
+      "dbs": 56.06618814578951,
       "families": {
         "voice": {
           "correct": 0,
@@ -537,7 +547,7 @@
       "cost_usd": 1.4254375437163846,
       "latency_ms": 1091.5307322726921,
       "latency_basis": "client",
-      "dbs": 57.476273481244945,
+      "dbs": 54.78577653720991,
       "families": {
         "voice": {
           "correct": 0,
@@ -570,7 +580,7 @@
       "cost_usd": 34.64860410371639,
       "latency_ms": 1221.274123316784,
       "latency_basis": "client",
-      "dbs": 21.597495088697315,
+      "dbs": 25.177966981761337,
       "families": {
         "voice": {
           "correct": 0,
@@ -603,7 +613,7 @@
       "cost_usd": 43.03599750000018,
       "latency_ms": 1023.2873783559484,
       "latency_basis": "client",
-      "dbs": 30.829242946692258,
+      "dbs": 40.142691289995135,
       "families": {
         "voice": {
           "correct": 1076,
@@ -636,7 +646,7 @@
       "cost_usd": 2.6492400000000003,
       "latency_ms": 508.0657757797411,
       "latency_basis": "estimated",
-      "dbs": 65.77659035926924,
+      "dbs": 67.15034096228055,
       "families": {
         "voice": {
           "correct": 1541,
@@ -669,7 +679,7 @@
       "cost_usd": 2.67823,
       "latency_ms": 518.1466091719745,
       "latency_basis": "estimated",
-      "dbs": 66.5901587333189,
+      "dbs": 68.20880916810412,
       "families": {
         "voice": {
           "correct": 1516,
@@ -702,7 +712,7 @@
       "cost_usd": 4.065338386111112,
       "latency_ms": 1511.0706800904047,
       "latency_basis": "run-elapsed-per-question",
-      "dbs": 57.281435729495996,
+      "dbs": 59.16569934148384,
       "families": {
         "voice": {
           "correct": 1568,
@@ -771,7 +781,7 @@
       "cost_usd": 3.90490184,
       "latency_ms": 1579.4575713992192,
       "latency_basis": "run-elapsed-per-question",
-      "dbs": 57.07871978000148,
+      "dbs": 58.67413168485135,
       "families": {
         "voice": {
           "correct": 1520,
@@ -848,7 +858,7 @@
       "cost_usd": 3.9631673638888887,
       "latency_ms": 1473.0941031436203,
       "latency_basis": "run-elapsed-per-question",
-      "dbs": 56.05754679356336,
+      "dbs": 57.50261592041128,
       "families": {
         "voice": {
           "correct": 1553,
@@ -917,7 +927,7 @@
       "cost_usd": 6.263351980555555,
       "latency_ms": 2328.063899732895,
       "latency_basis": "run-elapsed-per-question",
-      "dbs": 26.05440837877438,
+      "dbs": 24.141560225384367,
       "families": {
         "voice": {
           "correct": 11,
@@ -985,7 +995,7 @@
       "cost_usd": 1.2138589,
       "latency_ms": 891.5044818734311,
       "latency_basis": "client",
-      "dbs": 71.20975530123965,
+      "dbs": 70.2720016941974,
       "families": {
         "voice": {
           "correct": 1454,

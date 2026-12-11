@@ -5,8 +5,12 @@ export function decisionBalanceScore(model, reference) {
       || accuracy < 0 || accuracy > 1 || Math.min(cost, latency, reference.cost_usd, reference.latency_ms) <= 0) {
     throw new Error('Invalid leaderboard measurements');
   }
-  return 100 * (accuracy * reference.cost_usd / (reference.cost_usd + cost)
-    * reference.latency_ms / (reference.latency_ms + latency)) ** (1 / 3);
+  const accuracyWeight = 0.40;
+  const latencyWeight = 0.40;
+  const costWeight = 0.20;
+  const latencyUtility = reference.latency_ms / (reference.latency_ms + latency);
+  const costUtility = reference.cost_usd / (reference.cost_usd + cost);
+  return 100 * accuracy ** accuracyWeight * latencyUtility ** latencyWeight * costUtility ** costWeight;
 }
 
 export function sortModels(models, sort = 'dbs') {
@@ -96,6 +100,7 @@ export function validateLeaderboard(data) {
     ids.add(model.id);
     for (const family of data.families) {
       const metric = model.families?.[family.id];
+      if (family.optional && metric === undefined) continue;
       if (!metric || !Number.isInteger(family.questions) || family.questions < 1
           || !Number.isInteger(metric.correct) || metric.correct < 0 || metric.correct > family.questions
           || !Number.isFinite(metric.accuracy) || Math.abs(metric.accuracy - metric.correct / family.questions) > 1e-12) {
