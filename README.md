@@ -7,9 +7,10 @@ DECIDE is a joint benchmark from [Tazo Labs](https://tazolabs.com/) and
 understanding caller intent, choosing graph routes and external tools, allocating
 the next turn, and interpreting emotion, speakers, disturbance and language changes.
 
-[Website](https://decide-benchmark.vercel.app) · **Paper / arXiv: coming soon** ·
-[Audio examples](https://decide-benchmark.vercel.app/#examples) ·
-[Evaluate a model](https://decide-benchmark.vercel.app/evaluate)
+[Website](https://benchmark.tazolabs.com) ·
+[Paper / arXiv:2612.28106](https://arxiv.org/abs/2612.28106) ·
+[Audio examples](https://benchmark.tazolabs.com/#examples) ·
+[Evaluate a model](https://benchmark.tazolabs.com/evaluate)
 
 DECIDE v1.0 contains **4,867 decision questions over 1,081 audio clips and 32 tasks**.
 Clips are 3–25 seconds long and come from 570 production calls across 34 agents.
@@ -206,24 +207,24 @@ python3 -m http.server 8080 --directory site
 # Open http://localhost:8080
 ```
 
-The paper button is deliberately marked **Coming soon**. When arXiv is available,
-update the button in `site/index.html`, the README links and the citation.
+The DECIDE paper is available on arXiv. The homepage links to its abstract and
+the citation below records the arXiv identifier.
 
 Maintainers: see [release and deployment instructions](docs/maintaining.md) and
 [the visual style and figure-generation guide](docs/visual-style.md).
 
 ## Citation
 
-Provisional citation; the paper's arXiv identifier will be added when available.
-
 ```bibtex
-@misc{decide2026,
-  title = {DECIDE: Decision Evaluation in Calls: Intent, Dialogue and Emotion},
-  author = {Pare, Harsh and Jain, Naman and Singh, Sachin Kumar and
-            Sahit, Jayakrishna and Batra, Siddharth and Bhat, Sanket and
-            Ayyagari, Surya Vamsee},
+@misc{pare2026decide,
+  title = {DECIDE Benchmark: Decision Evaluation in Calls},
+  author = {Pare, Harsh and Jain, Naman and Patnala, Jayakrishna Sahit and
+            Singh, Sachin Kumar and Batra, Siddharth},
   year = {2026},
-  howpublished = {\url{https://github.com/tazolabs/DECIDE}}
+  eprint = {2612.28106},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.AI},
+  url = {https://arxiv.org/abs/2612.28106}
 }
 ```
 
