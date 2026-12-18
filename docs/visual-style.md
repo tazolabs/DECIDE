@@ -29,8 +29,8 @@ original centered 1,080px container, with responsive side padding. The evaluatio
 section keeps two equal columns with matching heading and link baselines.
 
 `site/leaderboard.html` shares the benchmark hero, partner logos and theme.
-It displays a results-coming-soon message until scores are ready. Navigation
-links back to the benchmark's sections and highlights the current page.
+Its navigation links back to the benchmark sections, links to the paper, and
+highlights the current page.
 
 Hanken Grotesk is the display face, Inter the body face, and IBM Plex Mono the
 technical label/code face. Latin WOFF2 files are self-hosted in `site/assets/fonts/`;
